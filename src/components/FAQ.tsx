@@ -4,7 +4,7 @@ import { useState } from "react";
 const faqs = [
   {
     q: "How do I book a tour?",
-    a: "You can book directly through WhatsApp, our booking form, or by contacting us via email. No deposit required — pay on arrival!",
+    a: "You can book directly through WhatsApp, our booking form, or by contacting us via phone. No deposit required — pay on arrival!",
   },
   {
     q: "Is hotel pickup included?",
@@ -46,7 +46,7 @@ const FAQ = () => {
   return (
     <div className="max-w-3xl mx-auto">
       {faqs.map((faq, i) => (
-        <div key={faq.q} className="border-b border-border">
+        <div key={i} className="border-b border-border">
           <button
             onClick={() => setOpen(open === i ? null : i)}
             className="w-full flex items-center justify-between py-5 text-left group"

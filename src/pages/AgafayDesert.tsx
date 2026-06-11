@@ -6,7 +6,7 @@ import hotAirBalloonImage from "@/assets/hot-air-balloon.jpg";
 import quadBikingImage from "@/assets/quad-biking.jpg";
 
 import BookingFormSection from "@/components/BookingFormSection";
-import { CheckCircle, MapPin } from "lucide-react";
+import { CheckCircle, MapPin, Clock, Shield } from "lucide-react";
 
 const standardIncludes = ["Quad biking", "Camel ride", "Sunset experience", "Camp dinner"];
 const luxuryIncludes = ["Quad biking", "Camel ride", "Sunset experience", "Camp dinner", "Access to swimming pool"];
@@ -181,7 +181,7 @@ const AgafayDesert = () => {
       </div>
       <BookingFormSection
         title="Book Your Agafay Desert Experience"
-        subtitle="Choose your experience type — we'll confirm by email"
+        subtitle="Choose your experience type — we'll confirm by phone"
         tourOptions={[
           { value: "Agafay Desert - Standard (400 DH)", label: "Standard - 400 DH per person" },
           { value: "Agafay Desert - Luxury (700 DH)", label: "Luxury - 700 DH per person" },

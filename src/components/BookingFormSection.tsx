@@ -16,7 +16,7 @@ const BookingFormSection = ({ lockedTour, tourOptions, addOns, title, subtitle }
           {title ?? "Book Your Tour"}
         </h2>
         <p className="font-body text-muted-foreground text-center mb-8">
-          {subtitle ?? "Fill in your details and our team will get back to you by email to confirm your booking"}
+          {subtitle ?? "Fill in your details and our team will get back to you by phone to confirm your booking"}
         </p>
 
         <div className="bg-card rounded-2xl p-4 md:p-8 shadow-warm">
