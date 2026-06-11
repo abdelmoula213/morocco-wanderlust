@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, CheckCircle, Loader2, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -86,43 +86,50 @@ const BookingForm = ({ lockedTour, tourOptions, addOns }: BookingFormProps) => {
     );
   };
 
-  // ---- Live total price ----
-  const guestCount = useMemo(() => {
-    if (formData.guests === "10+") return 10;
-    const n = parseInt(formData.guests, 10);
-    return isNaN(n) ? 0 : n;
-  }, [formData.guests]);
+  // ---- Live total price (computed every render, no memoization) ----
+  const guestCount =
+    formData.guests === "10+"
+      ? 10
+      : (() => {
+          const n = parseInt(formData.guests, 10);
+          return isNaN(n) ? 0 : n;
+        })();
 
-  const tourPrice = useMemo(() => {
-    if (lockedTour) return extractPrice(lockedTour);
-    const opt = options.find((o) => o.value === formData.tour);
-    return opt?.price ?? extractPrice(opt?.value ?? formData.tour);
-  }, [lockedTour, options, formData.tour]);
+  const currentTourValue = lockedTour ?? formData.tour;
+  const selectedOption = options.find((o) => o.value === currentTourValue);
+  const tourPrice =
+    selectedOption?.price ?? extractPrice(selectedOption?.value ?? currentTourValue);
 
   // Effective add-ons: explicit prop wins, otherwise infer from selected tour value.
-  const effectiveAddOns = useMemo<AddOn[]>(() => {
-    if (addOns && addOns.length > 0) return addOns;
-    const currentTour = lockedTour ?? formData.tour;
-    if (!currentTour) return [];
-    const match = TOUR_ADDONS.find((t) => t.match.test(currentTour));
-    return match?.addOns ?? [];
-  }, [addOns, lockedTour, formData.tour]);
+  const effectiveAddOns: AddOn[] =
+    addOns && addOns.length > 0
+      ? addOns
+      : currentTourValue
+      ? TOUR_ADDONS.find((t) => t.match.test(currentTourValue))?.addOns ?? []
+      : [];
 
-  const addOnsTotalPerPerson = useMemo(() => {
-    if (!effectiveAddOns.length) return 0;
-    return effectiveAddOns
-      .filter((a) => selectedAddOns.includes(a.id))
-      .reduce((sum, a) => sum + (a.price ?? extractPrice(a.label)), 0);
-  }, [effectiveAddOns, selectedAddOns]);
+  const addOnsTotalPerPerson = effectiveAddOns
+    .filter((a) => selectedAddOns.includes(a.id))
+    .reduce((sum, a) => sum + (a.price ?? extractPrice(a.label)), 0);
 
-  const totalPrice = useMemo(
-    () => (tourPrice + addOnsTotalPerPerson) * guestCount,
-    [tourPrice, addOnsTotalPerPerson, guestCount],
-  );
+  const totalPrice = (tourPrice + addOnsTotalPerPerson) * guestCount;
+
+  // Reset add-on selection when the tour changes (new tour = different add-ons)
+  useEffect(() => {
+    setSelectedAddOns([]);
+  }, [currentTourValue]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    // Validate phone: must start with + followed by 8-15 digits (E.164)
+    const phoneClean = formData.phone.replace(/[\s\-().]/g, "");
+    if (!/^\+\d{8,15}$/.test(phoneClean)) {
+      setError("Please enter a valid phone number starting with + and country code (e.g. +212600000000).");
+      return;
+    }
+
     setLoading(true);
 
     const tourToSave = lockedTour ?? formData.tour;
@@ -243,18 +250,25 @@ Message: ${formData.message || "None"}`;
         {/* ✅ Nouveau champ téléphone */}
         <div>
           <label className="block font-body text-sm font-medium text-foreground mb-1">
-            Phone Number *
+            Phone Number * <span className="text-muted-foreground font-normal">(with country code, e.g. +212…)</span>
           </label>
           <input
-            type="number"
+            type="tel"
             required
+            inputMode="tel"
             maxLength={20}
+            pattern="^\+[0-9\s\-().]{8,20}$"
+            title="Include your country code, starting with + (e.g. +212600000000)"
             value={formData.phone}
-            onChange={(e) =>
-              setFormData({ ...formData, phone: e.target.value })
-            }
+            onChange={(e) => {
+              let v = e.target.value.replace(/[^\d+\s\-().]/g, "");
+              // Ensure single leading +
+              if (v && !v.startsWith("+")) v = "+" + v.replace(/\+/g, "");
+              else v = "+" + v.slice(1).replace(/\+/g, "");
+              setFormData({ ...formData, phone: v });
+            }}
             className="w-full px-4 py-3 rounded-lg border border-border bg-background font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-            placeholder="Your phone number"
+            placeholder="+212 6 00 00 00 00"
           />
         </div>
       </div>
@@ -275,6 +289,7 @@ Message: ${formData.message || "None"}`;
           </label>
           <select
             required
+            aria-label="Select tour"
             value={formData.tour}
             onChange={(e) => { setFormData({ ...formData, tour: e.target.value }); setSelectedAddOns([]); }}
             className="w-full px-4 py-3 rounded-lg border border-border bg-background font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
@@ -299,6 +314,7 @@ Message: ${formData.message || "None"}`;
           <input
             type="date"
             required
+            aria-label="Preferred date"
             value={formData.date}
             min={new Date().toISOString().split("T")[0]}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
@@ -311,6 +327,7 @@ Message: ${formData.message || "None"}`;
             Number of Guests
           </label>
           <select
+            aria-label="Number of guests"
             value={formData.guests}
             onChange={(e) =>
               setFormData({ ...formData, guests: e.target.value })

@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +43,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="SEE&KNOW" className="h-10 w-10 rounded-full object-cover" />
+            <img src={logo} alt="SEE&KNOW" width={40} height={40} fetchPriority="high" decoding="async" className="h-10 w-10 rounded-full object-cover" />
             <div className="flex flex-col">
               <span className="font-heading text-lg font-bold text-primary-foreground leading-none">See & Know</span>
               <span className="font-body text-[9px] tracking-[0.2em] uppercase text-primary-foreground/70">Tours & Travels</span>
@@ -74,12 +73,9 @@ const Navbar = () => {
               <Phone size={14} />
               Book Now
             </a>
-            <LanguageSwitcher />
           </div>
 
           <div className="lg:hidden flex items-center gap-2">
-            <LanguageSwitcher />
-
           <button
             className="lg:hidden text-primary-foreground p-2"
             onClick={() => setIsOpen(!isOpen)}
