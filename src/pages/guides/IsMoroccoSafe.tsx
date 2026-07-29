@@ -548,7 +548,7 @@ const IsMoroccoSafe = () => {
               { label: "Tourist Police", number: "19" },
               { label: "Fire / Ambulance", number: "15" },
               { label: "Gendarmerie (Rural)", number: "177" },
-              { label: "SEE&KNOW WhatsApp", number: "+212 766 776 545" },
+              { label: "SEE&KNOW WhatsApp", number: "+212661822092" },
             ].map((c) => (
               <div
                 key={c.label}
@@ -628,7 +628,7 @@ const IsMoroccoSafe = () => {
               Browse Our Tours
             </Link>
             <a
-              href="https://wa.me/212766776545?text=Hello!%20I%20have%20a%20question%20about%20traveling%20in%20Morocco."
+              href="https://wa.me/212661822092?text=Hello!%20I%20have%20a%20question%20about%20traveling%20in%20Morocco."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground font-semibold font-body px-8 py-3.5 rounded-full hover:bg-secondary/80 transition-all duration-300"

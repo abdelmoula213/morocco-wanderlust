@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_NUMBER = "212679684999";
+const WHATSAPP_NUMBER = "212661822092";
 const WHATSAPP_MESSAGE = encodeURIComponent("Hello! I'd like to book a tour with SEE&KNOW Tours & Travels.");
 
 const WhatsAppButton = () => {

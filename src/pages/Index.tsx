@@ -107,7 +107,7 @@ const Index = () => {
               Explore Tours
             </a>
             <a
-              href="https://wa.me/212766776545?text=Hello!%20I%20want%20to%20book%20a%20tour%20with%20SEE%26KNOW."
+              href="https://wa.me/212661822092?text=Hello!%20I%20want%20to%20book%20a%20tour%20with%20SEE%26KNOW."
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary-foreground/15 backdrop-blur-sm border border-primary-foreground/40 text-primary-foreground font-semibold font-body text-base px-10 py-4 rounded-full hover:bg-primary-foreground/25 transition-all duration-300"

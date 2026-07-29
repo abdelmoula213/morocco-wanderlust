@@ -323,7 +323,7 @@ const AtlasMountainsGuide = () => {
               View Imlil Tour
             </Link>
             <a
-              href="https://wa.me/212766776545?text=Hello!%20I%20want%20to%20book%20an%20Atlas%20Mountains%20day%20trip."
+              href="https://wa.me/212661822092?text=Hello!%20I%20want%20to%20book%20an%20Atlas%20Mountains%20day%20trip."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground font-semibold font-body px-8 py-3.5 rounded-full hover:bg-secondary/80 transition-all duration-300"

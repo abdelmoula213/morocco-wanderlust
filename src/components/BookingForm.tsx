@@ -126,7 +126,7 @@ const BookingForm = ({ lockedTour, tourOptions, addOns }: BookingFormProps) => {
     // Validate phone: must start with + followed by 8-15 digits (E.164)
     const phoneClean = formData.phone.replace(/[\s\-().]/g, "");
     if (!/^\+\d{8,15}$/.test(phoneClean)) {
-      setError("Please enter a valid phone number starting with + and country code (e.g. +212600000000).");
+      setError("Please enter a valid phone number starting with + and country code (e.g. +212661822092).");
       return;
     }
 
@@ -207,7 +207,7 @@ Add-ons: ${addOnLabels.length > 0 ? addOnLabels.join(", ") : "None"}
 Message: ${formData.message || "None"}`;
 
     window.open(
-      `https://wa.me/212679684999?text=${encodeURIComponent(text)}`,
+      `https://wa.me/212661822092?text=${encodeURIComponent(text)}`,
       "_blank",
     );
 
@@ -258,7 +258,7 @@ Message: ${formData.message || "None"}`;
             inputMode="tel"
             maxLength={20}
             pattern="^\+[0-9\s\-().]{8,20}$"
-            title="Include your country code, starting with + (e.g. +212600000000)"
+            title="Include your country code, starting with + (e.g. +212661822092)"
             value={formData.phone}
             onChange={(e) => {
               let v = e.target.value.replace(/[^\d+\s\-().]/g, "");
@@ -268,7 +268,7 @@ Message: ${formData.message || "None"}`;
               setFormData({ ...formData, phone: v });
             }}
             className="w-full px-4 py-3 rounded-lg border border-border bg-background font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-            placeholder="+212 6 00 00 00 00"
+            placeholder="+212661822092"
           />
         </div>
       </div>
