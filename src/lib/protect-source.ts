@@ -35,23 +35,7 @@ export function enableSourceProtection() {
     "color:#c0392b;font-size:14px;",
   );
 
-  // Devtools detection (size-diff heuristic — not reliable, but a deterrent)
-  const threshold = 160;
-  let warned = false;
-  const check = () => {
-    const widthDiff = window.outerWidth - window.innerWidth > threshold;
-    const heightDiff = window.outerHeight - window.innerHeight > threshold;
-    if (widthDiff || heightDiff) {
-      if (!warned) {
-        warned = true;
-        document.body.style.filter = "blur(8px)";
-        document.body.style.pointerEvents = "none";
-      }
-    } else if (warned) {
-      warned = false;
-      document.body.style.filter = "";
-      document.body.style.pointerEvents = "";
-    }
-  };
-  setInterval(check, 1000);
+  // Devtools size-diff heuristic disabled: it produces false positives on mobile
+  // browsers (dynamic URL bar, zoom, keyboard) and wrongly blurs the page.
 }
+
