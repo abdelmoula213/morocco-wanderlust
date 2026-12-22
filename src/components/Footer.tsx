@@ -86,6 +86,15 @@ const Footer = () => {
                   </div>
                 </a>
               </li>
+              <li>
+                <a href="https://wa.me/212766776545" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 group">
+                  <Phone size={16} className="text-accent mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-body text-sm text-primary-foreground/80 group-hover:text-accent transition-colors">+212 766-776545</p>
+                    <p className="font-body text-xs text-primary-foreground/75">WhatsApp & Phone</p>
+                  </div>
+                </a>
+              </li>
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-accent mt-0.5 shrink-0" />
                 <div>
